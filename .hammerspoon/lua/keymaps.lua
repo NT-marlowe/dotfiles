@@ -16,9 +16,15 @@ local log = hs.logger.new("keymaps", "debug")
 remapKey({'ctrl'}, 'h', keyCode('left'))
 remapKey({'ctrl'}, 'j', keyCode('down'))
 remapKey({'ctrl'}, 'k', keyCode('up'))
+-- Keep strong references to objects like hs.application.watcher in the returned
+-- module table (cached in package.loaded) so Lua's GC does not collect and stop
+-- them once this file finishes executing.
+local M = {}
+
 -- Ctrl+L is special: some terminals use it for "clear screen", so we only remap
 -- it outside those apps to avoid breaking the native shortcut.
 local ctrlLHotkey = hs.hotkey.new({'ctrl'}, 'l', keyCode('right'), nil, keyCode('right'))
+M.ctrlLHotkey = ctrlLHotkey
 ctrlLHotkey:enable()
 
 -- We use an application watcher so we don't check the frontmost app on every
@@ -52,6 +58,7 @@ local function updateCtrlLForApp(appName, eventType, app)
 end
 
 local appWatcher = hs.application.watcher.new(updateCtrlLForApp)
+M.appWatcher = appWatcher
 appWatcher:start()
 
 local frontmostApp = hs.application.frontmostApplication()
@@ -73,3 +80,5 @@ remapKey({'ctrl', 'alt'}, 'h', keyCode('left', {'alt'}))
 remapKey({'ctrl', 'alt'}, 'j', keyCode('down', {'alt'}))
 remapKey({'ctrl', 'alt'}, 'k', keyCode('up', {'alt'}))
 remapKey({'ctrl', 'alt'}, 'l', keyCode('right', {'alt'}))
+
+return M
