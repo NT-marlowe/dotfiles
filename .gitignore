@@ -2,19 +2,31 @@
 /*
 /.**
 
-## config
+## config (allowlist)
 !/.config/
-!/.config/**
+/.config/*
+/.config/.*
 
-/.config/iterm2/
-/.config/wireshark/
+!/.config/gh/
+!/.config/gh/**
+!/.config/nvim/
+!/.config/nvim/**
+/.config/nvim/plugin/**
+!/.config/sheldon/
+!/.config/sheldon/**
+!/.config/starship.toml
+!/.config/wezterm/
+!/.config/wezterm/**
+!/.config/yazi/
+!/.config/yazi/**
+!/.config/zellij/
+!/.config/zellij/**
+!/.config/zsh-abbr/
+!/.config/zsh-abbr/**
 
 ## vim
 /init.vim
 /.vimrc
-
-## neovim
-/.config/nvim/plugin/**
 
 ## zsh
 !/.zshrc
